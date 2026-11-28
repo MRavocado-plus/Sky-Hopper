@@ -1,25 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+  < meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sky Hopper</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="game-wrapper">
     <header>
       <div>
-        <h1>Sky Hopper</h1>  
+      <h1>Sky Hopper</h1>
         <p>Dodge. Collect. Fly higher.</p>
       </div>
-
       <button id="soundButton">🔊</button>
-    </header> 
-
-        <section class="game-card">
+    </header>
+    <section class="game-card">
       <canvas id="gameCanvas" width="480" height="720"></canvas>
-
       <div class="hud">
         <div>
           <small id="levelLabel">🌲 LVL 1</small>
@@ -38,7 +35,6 @@
       </div>
 
       <div id="powerupStatus" class="powerup-status"></div>
-
       <div id="overlay" class="overlay">
         <div class="panel">
           <p id="biomeTag" class="biome-tag">🌲 BIOME 1: FOREST</p>
@@ -56,7 +52,6 @@
           </div>
         </div>
       </div>
-
       <div id="modalOverlay" class="overlay" style="display: none;">
         <div class="panel modal-panel">
           <h2 id="modalTitle">Select Skin</h2>
@@ -66,29 +61,25 @@
       </div>
     </section>
 
-    
-    <p class="instructions">   
-      Press <strong>Space</strong>, click, or tap to flap
-    </p>
+    <p class="instructions">Press <strong>Space</strong>, click, or tap to flap</p>
 
-        <div class="legend">
+    <div class="legend">
       <span>🛡️ Shield protects you</span>
       <span>⏳ Slow motion helps you</span>
-    </div> 
-
+    </div>
     <div class="powerup-help">
-  <p>Power-ups:</p>
-
-  <span>🛡️ Shield</span>
-  <span>⏳ Slow Time</span>
-  <span>⚓ Heavy Gravity</span>
-  <span>🌀 Unstable</span>
-  <span>↔️ Wide Gaps</span>
-  <span>↕️ Tight Gaps</span>
-  <span>⚡ Super Flap</span>
-  <span>⭐ Bonus Points</span>
-</div>
+      <p>Power-ups:</p>
+      <span>🛡️ Shield</span>
+      <span>⏳ Slow Time</span>
+      <span>⚓ Heavy Gravity</span>
+      <span>🌀 Unstable</span>
+      <span>↔️ Wide Gaps</span>
+      <span>↕️ Tight Gaps</span>
+      <span>⚡ Super Flap</span>
+      <span>⭐ Bonus Points</span>
+    </div>
+  </main>
 
   <script src="script.js"></script>
 </body>
-</html> 
+</html>
