@@ -1,7 +1,5 @@
 # **Sky Hopper**
 
-???? = not decided yet, will be out soon
-
 
 A web-playable game that is around flappy bird built with HTML Canvas, CSS, and JavaScript. you should fly through 20 levels across 4 natural world biomes collect 8 different power ups through your journey and earn cash from your runs unlocking 10+ skins throughout your way
 
@@ -19,7 +17,7 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
 3- moving Pipes: Introduced in the desert biome (Level 9+) and carried into lava
 
 
-4- underwater Floaty Gravity: Lighter gravity and buoyant flaps in the ??? biome (Levels 11–15)
+4- underwater Floaty Gravity: Lighter gravity and buoyant flaps in the ocean biome (Levels 11–15)
 
 
 5- cumulative Score & Cash Economy: Your score carries with you across levels "JUST LIKE A REAL FRIEND" , and every 2 pipes cleared = 1 coin added to your rich wallet 
