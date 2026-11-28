@@ -10,13 +10,13 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
 
 ## **Features**
 
-1- 20-level Campaign & 4 Biomes: Progress through ??? biome (Levels 1–5), ??? biome (Levels 6–10), ??? biome (Levels 11–15), and ??? biome (Levels 16–20), each with unique sky , pipe colors, and background design
+1- 20-level Campaign & 4 Biomes: Progress through forest biome (Levels 1–5), desert biome (Levels 6–10), ocean biome (Levels 11–15), and lava biome (Levels 16–20), each with unique sky , pipe colors, and background design
 
 
 2- dynamic Biome Physics
 
 
-3- moving Pipes: Introduced in the ??? biome (Level ?????) and carried into ???
+3- moving Pipes: Introduced in the desert biome (Level ?????) and carried into lava
 
 
 4- underwater Floaty Gravity: Lighter gravity and buoyant flaps in the ??? biome (Levels 11–15)
@@ -25,13 +25,12 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
 5- cumulative Score & Cash Economy: Your score carries with you across levels "JUST LIKE A REAL FRIEND" , and every 2 pipes cleared = 1 coin added to your rich wallet 
 
 
-6- ????? Unlockable Bird Skins
+6- 15 Unlockable Bird Skins
 
 
 7- 4 biome legendaries: automatically unlocked for free after clearing Levels 5, 10, 15, and 20
 
-8- shop Skins: ?????????
-
+8- shop Skins
 
 9- 8 Power-Ups & Modifiers:
 
