@@ -91,8 +91,13 @@ link: will be provided soon.
 
    text
 1- index.html   # contains game canvas, menu overlay and all of the HUD !!
+
+
 2- style.css    # Responsive card layout and all of the HUD styling !!
+
+
 3- script.js    # "The main character" Game loop and biome renderers, physics, power-ups, shop, and web Audio
+
 
 
 
