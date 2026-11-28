@@ -71,3 +71,71 @@ const SKINS = [
   { id: "coral_diver", name: "Coral Diver", rarity: "legendary", biomeLock: "Clear Level 15 (Ocean)", body: "#06b6d4", wing: "#1d4ed8", beak: "#fb923c", visor: "#ffffff" },
   { id: "magma_phoenix", name: "Magma Phoenix", rarity: "legendary", biomeLock: "Clear Level 20 (Lava)", body: "#1e1b18", wing: "#ef4444", beak: "#facc15", band: "#f97316" }
 ]; 
+
+function getLevelPipes(lvl) {
+  if (lvl <= 10) return lvl * 10;    
+  if (lvl <= 15) return 100 + (lvl - 10) * 15;        
+  return 175 + (lvl - 15) * 20;   
+}  
+
+function getBiomeKey(lvl) {
+  if (lvl <= 5) return "forest";  
+  if (lvl <= 10) return "desert"; 
+  if (lvl <= 15) return "ocean"; 
+  return "lava"; 
+}  
+
+const LEVELS = Array.from({ length: 20 }, (_, i) => {
+  const level = i + 1;
+  return {
+    level,
+    biome: getBiomeKey(level), 
+    pipesNeeded: getLevelPipes(level), 
+    speed: 2.8 + Math.min(1.4, i * 0.07),
+    movingPipes: level >= 9 
+  };  
+});  
+
+function setupAudio() { 
+  if (!audioContext) { 
+    audioContext = new (window.AudioContext || window.webkitAudioContext)(); 
+  }
+  if (audioContext.state === "suspended") { 
+    audioContext.resume();
+  }
+}
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  setupAudio();
+
+  const sounds = {
+    flap: [330, 520, 0.09],
+    score: [540, 760, 0.13],
+    powerup: [420, 920, 0.28],
+    hit: [180, 70, 0.22]
+  };
+
+  const [startFrequency, endFrequency, duration] = sounds[type]; 
+  const oscillator = audioContext.createOscillator();      
+  const gain = audioContext.createGain(); 
+
+  oscillator.type = type === "hit" ? "sawtooth" : "triangle"; 
+  oscillator.frequency.setValueAtTime(startFrequency, audioContext.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(
+    endFrequency,
+    audioContext.currentTime + duration 
+  );
+
+  gain.gain.setValueAtTime(0.1, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioContext.currentTime + duration
+  ); 
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + duration);
+}
