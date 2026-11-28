@@ -139,3 +139,242 @@ function playSound(type) {
   oscillator.start();
   oscillator.stop(audioContext.currentTime + duration);
 }
+
+unction updateHUD() {
+  const lvlData = LEVELS[currentLevel - 1];
+  const biomeInfo = BIOMES[lvlData.biome];
+  const levelGoal = levelStartScore + lvlData.pipesNeeded;
+
+  scoreText.textContent = score;
+  goalText.textContent = levelGoal;
+  coinsText.textContent = `💵 ${coins}`;
+  levelLabel.textContent = `${biomeInfo.icon} LVL ${currentLevel}`;
+  biomeTag.textContent = `${biomeInfo.icon} BIOME: ${biomeInfo.name.toUpperCase()}`;
+}
+
+function resetGame() {
+  const lvlData = LEVELS[currentLevel - 1];
+  const isOcean = lvlData.biome === "ocean";
+
+  bird = {
+    x: 120,
+    y: HEIGHT / 2,
+    width: 36,
+    height: 28,
+    velocity: 0,
+    gravity: isOcean ? 0.28 : 0.42,
+    flapStrength: isOcean ? -5.8 : -7.2,
+    rotation: 0
+  };
+
+  pipes = [];
+  powerups = []; 
+  runPipes = 0;  
+  spawnTimer = 0;    
+  powerupTimer = 250;
+  gameSpeed = lvlData.speed;   
+  groundOffset = 0;
+  activePowerup = null;
+  gapModifier = 0;
+  pipeEffectTime = 0;
+  unstableTime = 0;
+
+  updateHUD();
+  powerupStatus.classList.remove("visible");
+}
+
+function startGame() {
+  setupAudio();
+  levelStartScore = score;
+  resetGame();
+  gameState = "playing";
+  overlay.style.display = "none";
+  flap();
+}
+
+function endGame() {
+  gameState = "gameover";
+  playSound("hit");
+
+  const earnedCoins = Math.floor(runPipes / 2);
+  coins += earnedCoins;
+  localStorage.setItem("skyHopperCoins", coins);
+  localStorage.setItem("skyHopperTotalScore", score);
+
+  updateHUD();
+
+  const lvlData = LEVELS[currentLevel - 1];
+  overlayTitle.textContent = "Flight Over";
+  overlayText.innerHTML = `
+    Passed <strong>${runPipes} / ${lvlData.pipesNeeded}</strong> pipes this run.<br>
+    Total Score: <strong>${score}</strong> | Earned <strong>+${earnedCoins} 💵</strong>
+  `;
+
+  playButton.textContent = `Retry Level ${currentLevel}`;
+  overlay.style.display = "grid";
+}
+
+function completeLevel() {
+  gameState = "levelclear";
+  playSound("powerup");
+
+  const lvlData = LEVELS[currentLevel - 1];
+  const isBiomeBoss = currentLevel % 5 === 0;
+  const clearBonus = isBiomeBoss ? 15 : 5;
+  const earnedCoins = Math.floor(runPipes / 2) + clearBonus;
+
+  coins += earnedCoins;
+  localStorage.setItem("skyHopperCoins", coins);
+  localStorage.setItem("skyHopperTotalScore", score);
+
+  let unlockMsg = "";
+  if (isBiomeBoss) {
+    const rewardId = BIOMES[lvlData.biome].rewardSkin;
+    if (!unlockedSkins.includes(rewardId)) {
+      unlockedSkins.push(rewardId);
+      localStorage.setItem("skyHopperSkins", JSON.stringify(unlockedSkins));
+      unlockMsg = `<br>🌟 <strong>New Legendary Biome Skin Unlocked!</strong>`;
+    }
+  }
+
+  if (currentLevel < 20 && currentLevel >= unlockedLevel) {
+    unlockedLevel = currentLevel + 1;
+    localStorage.setItem("skyHopperUnlockedLevel", unlockedLevel);
+  }
+
+  const clearedLevel = currentLevel;
+  if (currentLevel < 20) {
+    currentLevel++;
+    localStorage.setItem("skyHopperCurrentLevel", currentLevel);
+  }
+
+  updateHUD();
+
+  overlayTitle.textContent = clearedLevel === 20 ? "Campaign Complete!" : `Level ${clearedLevel} Clear!`;
+  overlayText.innerHTML = `
+    Cumulative Score: <strong>${score}</strong><br>
+    Earned <strong>+${earnedCoins} 💵</strong> (+${clearBonus} clear bonus)${unlockMsg}
+  `;
+
+  playButton.textContent = clearedLevel === 20 ? "Play Level 20 Again" : `Next Go → Level ${currentLevel}`;
+  overlay.style.display = "grid";
+}
+unction updateHUD() {
+  const lvlData = LEVELS[currentLevel - 1];
+  const biomeInfo = BIOMES[lvlData.biome];
+  const levelGoal = levelStartScore + lvlData.pipesNeeded;
+
+  scoreText.textContent = score;
+  goalText.textContent = levelGoal;
+  coinsText.textContent = `💵 ${coins}`;
+  levelLabel.textContent = `${biomeInfo.icon} LVL ${currentLevel}`;
+  biomeTag.textContent = `${biomeInfo.icon} BIOME: ${biomeInfo.name.toUpperCase()}`;
+}
+
+function resetGame() {
+  const lvlData = LEVELS[currentLevel - 1];
+  const isOcean = lvlData.biome === "ocean";
+
+  bird = {
+    x: 120,
+    y: HEIGHT / 2,
+    width: 36,
+    height: 28,
+    velocity: 0,
+    gravity: isOcean ? 0.28 : 0.42,
+    flapStrength: isOcean ? -5.8 : -7.2,
+    rotation: 0
+  };
+
+  pipes = [];
+  powerups = []; 
+  runPipes = 0;  
+  spawnTimer = 0;    
+  powerupTimer = 250;
+  gameSpeed = lvlData.speed;   
+  groundOffset = 0;
+  activePowerup = null;
+  gapModifier = 0;
+  pipeEffectTime = 0;
+  unstableTime = 0;
+
+  updateHUD();
+  powerupStatus.classList.remove("visible");
+}
+
+function startGame() {
+  setupAudio();
+  levelStartScore = score;
+  resetGame();
+  gameState = "playing";
+  overlay.style.display = "none";
+  flap();
+}
+
+function endGame() {
+  gameState = "gameover";
+  playSound("hit");
+
+  const earnedCoins = Math.floor(runPipes / 2);
+  coins += earnedCoins;
+  localStorage.setItem("skyHopperCoins", coins);
+  localStorage.setItem("skyHopperTotalScore", score);
+
+  updateHUD();
+
+  const lvlData = LEVELS[currentLevel - 1];
+  overlayTitle.textContent = "Flight Over";
+  overlayText.innerHTML = `
+    Passed <strong>${runPipes} / ${lvlData.pipesNeeded}</strong> pipes this run.<br>
+    Total Score: <strong>${score}</strong> | Earned <strong>+${earnedCoins} 💵</strong>
+  `;
+
+  playButton.textContent = `Retry Level ${currentLevel}`;
+  overlay.style.display = "grid";
+}
+
+function completeLevel() {
+  gameState = "levelclear";
+  playSound("powerup");
+
+  const lvlData = LEVELS[currentLevel - 1];
+  const isBiomeBoss = currentLevel % 5 === 0;
+  const clearBonus = isBiomeBoss ? 15 : 5;
+  const earnedCoins = Math.floor(runPipes / 2) + clearBonus;
+
+  coins += earnedCoins;
+  localStorage.setItem("skyHopperCoins", coins);
+  localStorage.setItem("skyHopperTotalScore", score);
+
+  let unlockMsg = "";
+  if (isBiomeBoss) {
+    const rewardId = BIOMES[lvlData.biome].rewardSkin;
+    if (!unlockedSkins.includes(rewardId)) {
+      unlockedSkins.push(rewardId);
+      localStorage.setItem("skyHopperSkins", JSON.stringify(unlockedSkins));
+      unlockMsg = `<br>🌟 <strong>New Legendary Biome Skin Unlocked!</strong>`;
+    }
+  }
+
+  if (currentLevel < 20 && currentLevel >= unlockedLevel) {
+    unlockedLevel = currentLevel + 1;
+    localStorage.setItem("skyHopperUnlockedLevel", unlockedLevel);
+  }
+
+  const clearedLevel = currentLevel;
+  if (currentLevel < 20) {
+    currentLevel++;
+    localStorage.setItem("skyHopperCurrentLevel", currentLevel);
+  }
+
+  updateHUD();
+
+  overlayTitle.textContent = clearedLevel === 20 ? "Campaign Complete!" : `Level ${clearedLevel} Clear!`;
+  overlayText.innerHTML = `
+    Cumulative Score: <strong>${score}</strong><br>
+    Earned <strong>+${earnedCoins} 💵</strong> (+${clearBonus} clear bonus)${unlockMsg}
+  `;
+
+  playButton.textContent = clearedLevel === 20 ? "Play Level 20 Again" : `Next Go → Level ${currentLevel}`;
+  overlay.style.display = "grid";
+}
