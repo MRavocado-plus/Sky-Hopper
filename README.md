@@ -1,9 +1,9 @@
-# Sky Hopper
+# **Sky Hopper**
 
 ???? = not decided yet, will be out soon
 A web-playable game that is around flappy bird built with HTML Canvas, CSS, and JavaScript. you should fly through 20 levels across 4 natural world biomes collect 8 different power ups through your journey and earn cash from your runs unlocking 10+ skins throughout your way
 
-## Features
+## **Features**
 
 1- 20-level Campaign & 4 Biomes: Progress through ??? biome (Levels 1–5), ??? biome (Levels 6–10), ??? biome (Levels 11–15), and ??? biome (Levels 16–20), each with unique sky , pipe colors, and background design
 2- dynamic Biome Physics
@@ -25,23 +25,23 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
 10- web Audio: Retro sound effects directly in the browser with a mute toggle 🔊 / 🔇
 11- progress: Automatically saves your cumulative score and your wallet cash balance, unlocked levels and equipped skins
 
-## Controls
+## **Controls**
 
 desktop: press "Space" or "Arrow up" or "left-click" to fly high.
 mobile / touch: tap anywhere on the game screen to fly high too lol.
 
-## Running Locally
+## **Running Locally**
 
 link: will be provided soon.
 
-## Project Structure
+## **Project Structure**
 
    text
 1- index.html   # contains game canvas, menu overlay and all of the HUD !!
 2- style.css    # Responsive card layout and all of the HUD styling !!
 3- script.js    # "The main character" Game loop and biome renderers, physics, power-ups, shop, and web Audio
 
-## How It Works
+## **how it wworks**
 
 ???????????????????????????????
 
