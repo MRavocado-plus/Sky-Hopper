@@ -17,18 +17,23 @@
       <button id="soundButton">🔊</button>
     </header> 
 
-    <section class="game-card">
+        <section class="game-card">
       <canvas id="gameCanvas" width="480" height="720"></canvas>
 
       <div class="hud">
         <div>
-          <small>SCORE</small>
+          <small id="levelLabel">🌲 LVL 1</small>
           <strong id="score">0</strong>
         </div>
 
         <div>
-          <small>BEST</small>
-          <strong id="best">0</strong>
+          <small>GOAL</small>
+          <strong id="goalText">10</strong>
+        </div>
+
+        <div>
+          <small>COINS</small>
+          <strong id="coins">💵 0</strong>
         </div>
       </div>
 
@@ -36,15 +41,31 @@
 
       <div id="overlay" class="overlay">
         <div class="panel">
+          <p id="biomeTag" class="biome-tag">🌲 BIOME 1: FOREST</p>
           <h2 id="overlayTitle">Sky Hopper</h2>
           <p id="overlayText">
             Press Space, click, or tap to fly through the pipes.
-            Collect power-ups to help you!.
+            Collect power-ups to help you!
           </p>
-          <button id="playButton">Start Flying</button>
+          <div class="menu-buttons">
+            <button id="playButton">Start Level 1</button>
+            <div class="sub-buttons">
+              <button id="levelsButton" class="secondary-btn">🗺️ Levels</button>
+              <button id="shopButton" class="secondary-btn">🎨 Skins</button>
+            </div>
+          </div>
         </div>
-    </div> 
+      </div>
+
+      <div id="modalOverlay" class="overlay" style="display: none;">
+        <div class="panel modal-panel">
+          <h2 id="modalTitle">Select Skin</h2>
+          <div id="modalGrid" class="modal-grid"></div>
+          <button id="closeModalButton" class="secondary-btn">Back</button>
+        </div>
+      </div>
     </section>
+
     
     <p class="instructions">   
       Press <strong>Space</strong>, click, or tap to flap
