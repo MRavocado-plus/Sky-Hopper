@@ -89,7 +89,6 @@ link: will be provided soon.
 
 ## **Project Structure**
 
-   text
 1- index.html   # contains game canvas, menu overlay and all of the HUD !!
 
 
