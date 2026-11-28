@@ -9,24 +9,62 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
 ## **Features**
 
 1- 20-level Campaign & 4 Biomes: Progress through ??? biome (Levels 1–5), ??? biome (Levels 6–10), ??? biome (Levels 11–15), and ??? biome (Levels 16–20), each with unique sky , pipe colors, and background design
+
+
 2- dynamic Biome Physics
+
+
 3- moving Pipes: Introduced in the ??? biome (Level ?????) and carried into ???
+
+
 4- underwater Floaty Gravity: Lighter gravity and buoyant flaps in the ??? biome (Levels 11–15)
+
+
 5- cumulative Score & Cash Economy: Your score carries with you across levels "JUST LIKE A REAL FRIEND" , and every 2 pipes cleared = 1 coin added to your rich wallet 
+
+
 6- ????? Unlockable Bird Skins
-7- 4 biome legendaries: automatically unlocked for free after clearing Levels 5, 10, 15, and 20.
+
+
+7- 4 biome legendaries: automatically unlocked for free after clearing Levels 5, 10, 15, and 20
+
 8- shop Skins: ?????????
+
+
 9- 8 Power-Ups & Modifiers:
+
+
   1- 🛡️ shield - Protects you from one collision
+
+  
   2- ⏳ slow Time - Slows down game speed and gravity temporarily
+
+  
   3- ⚓ heavy Gravity - Pulls the bird down faster
+
+  
   4- 🌀 unstable - Adds a sine-wave wobble to your flight path "I study physics lol"
+
+  
   5- ↔️ wide Gaps - Increases the vertical opening between pipes
+
+  
   6- ↕️ tight Gaps - Shrinks pipe openings for extra challenge
+
+  
   7- ⚡ super Flap - Gives every jump extra upward boost
+
+
+
   8- ⭐ bonus Points - Instantly adds +5 to your score
+
+  
 10- web Audio: Retro sound effects directly in the browser with a mute toggle 🔊 / 🔇
+
+
 11- progress: Automatically saves your cumulative score and your wallet cash balance, unlocked levels and equipped skins
+
+
 
 
 
