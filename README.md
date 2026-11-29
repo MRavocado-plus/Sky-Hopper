@@ -33,29 +33,29 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
 9- 8 power-ups and  modifiers:
 
 
-      1- 🛡️ shield - Protects you from one collision
+      1- 🛡️ shield - protects you from one collision
 
   
-      2- ⏳ slow Time - Slows down game speed and gravity temporarily
+      2- ⏳ slow time - slows down game speed and gravity temporarily
 
   
-      3- ⚓ heavy Gravity - Pulls the bird down faster
+      3- ⚓ heavy gravity - pulls the bird down faster
 
   
-      4- 🌀 unstable - Adds a sine-wave wobble to your flight path "I study physics lol"
+      4- 🌀 unstable - adds a sine-wave wobble to your flight path "I study physics lol"
 
   
-      5- ↔️ wide Gaps - Increases the vertical opening between pipes
+      5- ↔️ wide Gaps - increases the vertical opening between pipes
  
    
-      6- ↕️ tight Gaps - Shrinks pipe openings for extra challenge
+      6- ↕️ tight Gaps - shrinks pipe openings for extra challenge
 
   
-      7- ⚡ super Flap - Gives every jump extra upward boost
+      7- ⚡ super Flap - gives every jump extra upward boost
 
 
 
-      8- ⭐ bonus Points - Instantly adds +5 to your score
+      8- ⭐ bonus Points - instantly adds +5 to your score
 
   
 10- web Audio: retro sound effects directly in the browser with a mute toggle 🔊 / 🔇
