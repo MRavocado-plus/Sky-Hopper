@@ -3,7 +3,13 @@
  !!! **AI USAGE**  !!!
 
  
- This game was created by me no Ai was used the emojis is there cuz i want to use them to make the game look nice and to make power-ups look clear, thank you and enjoy!!!
+ This game was created by me no Ai was used "the emojis is there cuz i want to use them to make the game look nice and to make power-ups look clear", Anyways Ai decelartion of use  was with debugging the following 
+ 1- ai was used to solve  the problem i faced that power ups used to spawn in impossible  places 
+ 2- ai was used to get a good idea of how u can add levels to flappy bird
+ 3- ai was used to know how to make skins and the bird
+ 4- ai was used to make the matths of teh score and monmey relationship
+ 
+ that's all thank you and enjoy!!!
 
 
 A web-playable game that is around flappy bird built with HTML Canvas, CSS, and JavaScript. you should fly through 20 levels across 4 natural world biomes collect 8 different power ups through your journey and earn cash from your runs unlocking 10+ skins throughout your way
@@ -59,14 +65,13 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
       7- ⚡ super Flap - gives every jump extra upward boost
 
 
-
       8- ⭐ bonus Points - instantly adds +5 to your score
 
   
-10- web Audio: retro sound effects directly in the browser with a mute toggle 🔊 / 🔇
+10- web Audio: retro sound effects directly in the browser with a mute toggle 
 
 
-11- progress: Automatically saves your cumulative score and your wallet cash balance, unlocked levels and equipped skins
+11- progress: automatically saves your cumulative score and your wallet cash balance, unlocked levels and equipped skins
 
 
 
@@ -76,9 +81,10 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
 
 ## **Controls**
 
-desktop: press "Space" or "Arrow up" or "left-click" to fly high.
-mobile / touch: tap anywhere on the game screen to fly high too lol.
+desktop: press "Space" or "Arrow up" or "left-click" to fly high
 
+
+mobile / touch: tap anywhere on the game screen to fly high too lol
 
 
 
