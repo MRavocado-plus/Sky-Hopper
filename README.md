@@ -90,7 +90,7 @@ mobile / touch: tap anywhere on the game screen to fly high too lol
 
 ## **Running Locally**
 
-link: will be provided soon.
+link: [GAME](https://mravocado-plus.github.io/Sky-Hopper/).
 
 
 
