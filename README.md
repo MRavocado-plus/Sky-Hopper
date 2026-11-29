@@ -1,6 +1,6 @@
 # **Sky Hopper**
 
-> [!AI USAGE]  
+  **AI USAGE**  
  This game was created by me no Ai was used the emojis is there cuz i want to use them to make the game look nice and to make power-ups look clear, thank you and enjoy!!!
 
 
