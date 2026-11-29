@@ -8,29 +8,29 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
 
 ## **Features**
 
-1- 20-level Campaign & 4 Biomes: Progress through forest biome (Levels 1–5), desert biome (Levels 6–10), ocean biome (Levels 11–15), and lava biome (Levels 16–20), each with unique sky , pipe colors, and background design
+1- 20-level campaign and 4 biomes: progress through forest biome (Levels 1–5), desert biome (Levels 6–10), ocean biome (Levels 11–15), and lava biome (Levels 16–20), each with unique sky , pipe colors, and background design
 
 
 2- dynamic Biome Physics
 
 
-3- moving Pipes: Introduced in the desert biome (Level 9+) and carried into lava
+3- moving Pipes: introduced in the desert biome (Level 9+) and carried into lava
 
 
-4- underwater Floaty Gravity: Lighter gravity and buoyant flaps in the ocean biome (Levels 11–15)
+4- underwater Floaty Gravity: lighter gravity and buoyant flaps in the ocean biome (Levels 11–15)
 
 
 5- cumulative Score & Cash Economy: Your score carries with you across levels "JUST LIKE A REAL FRIEND" , and every 2 pipes cleared = 1 coin added to your rich wallet 
 
 
-6- 15 Unlockable Bird Skins
+6- 15bird sskins
 
 
-7- 4 biome legendaries: automatically unlocked for free after clearing Levels 5, 10, 15, and 20
+7- 4 biome legendaries: automatically unlocked for free after clearing levels 5, 10, 15, and 20
 
-8- shop Skins
+8- shop skins
 
-9- 8 Power-Ups & Modifiers:
+9- 8 power-ups and  modifiers:
 
 
       1- 🛡️ shield - Protects you from one collision
@@ -58,7 +58,7 @@ A web-playable game that is around flappy bird built with HTML Canvas, CSS, and 
       8- ⭐ bonus Points - Instantly adds +5 to your score
 
   
-10- web Audio: Retro sound effects directly in the browser with a mute toggle 🔊 / 🔇
+10- web Audio: retro sound effects directly in the browser with a mute toggle 🔊 / 🔇
 
 
 11- progress: Automatically saves your cumulative score and your wallet cash balance, unlocked levels and equipped skins
