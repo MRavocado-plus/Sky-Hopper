@@ -26,6 +26,14 @@ you can either download the files and open the html using any browser
 
 or you can play it using this link [SKY HOPPER](https://mravocado-plus.github.io/Sky-Hopper/)
 
+## Technologies 
+
+1- HTML
+
+2- CSS
+
+3- JAVASCRIPT
+
 
 ## License 
 This project is licensed under the YN License 
