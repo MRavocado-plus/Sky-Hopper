@@ -3,17 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sky Hopper</title>
+  <title>sky hopper</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="game-wrapper">
     <header>
-      <div>
-        <h1>Sky Hopper</h1>
-        <p>Dodge. Collect. Fly higher.</p>
-      </div>
-
       <button id="soundButton">🔊</button>                      
     </header>  
 
@@ -22,7 +17,7 @@
 
       <div class="hud">
         <div>
-          <small id="levelLabel">🌲 LVL 1</small>
+          <small id="levelLabel"> LVL 1</small>
           <strong id="score">0</strong>
         </div>
 
@@ -33,7 +28,7 @@
 
         <div>
           <small>COINS</small>
-          <strong id="coins">💵 0</strong>
+          <strong id="coins">0</strong>
         </div>
       </div>
 
@@ -41,21 +36,21 @@
 
       <div id="overlay" class="overlay">
         <div class="panel">
-          <p id="biomeTag" class="biome-tag">🌲 BIOME 1: FOREST</p>  
+          <p id="biomeTag" class="biome-tag"> BIOME 1: FOREST</p>  
           <h2 id="overlayTitle">Sky Hopper</h2>  
           <p id="overlayText"> 
-            Press Space, click, or tap to fly through the pipes.
-            Collect power-ups to help you!  
+            press space or click to flap
+            collect power ups to fly higher
           </p>
-          <div class="menu-buttons"> 
-            <button id="playButton">Start Level 1</button>
-            <div class="sub-buttons">
-              <button id="levelsButton" class="secondary-btn">🗺️ Levels</button>
-              <button id="shopButton" class="secondary-btn">🎨 Skins</button>
-            </div>
+        <div class="menu-buttons"> 
+          <button id="playButton">start level 1</button>
+          <div class="sub-buttons">
+            <button id="levelsButton" class="secondary-btn"> levels</button>
+            <button id="shopButton" class="secondary-btn"> skins</button>
           </div>
         </div>
       </div>
+    </div>
 
       <div id="modalOverlay" class="overlay" style="display: none;">
         <div class="panel modal-panel">
@@ -69,24 +64,19 @@
 
     <p class="instructions">
       Press <strong>Space</strong>, click, or tap to flap
-    </p>
-
-    <div class="legend">
-      <span>🛡️ Shield protects you</span>
-      <span>⏳ Slow motion helps you</span>
-    </div>  
+    </p> 
 
     <div class="powerup-help">
   <p>Power-ups:</p>
 
-  <span>🛡️ Shield</span> 
-  <span>⏳ Slow Time</span> 
-  <span>⚓ Heavy Gravity</span>
-  <span>🌀 Unstable</span>
-  <span>↔️ Wide Gaps</span>
-  <span>↕️ Tight Gaps</span>
-  <span>⚡ Super Flap</span>
-  <span>⭐ Bonus Points</span>
+  <span> shield</span> 
+  <span> slow Time</span> 
+  <span> heavy Gravity</span>
+  <span> unstable</span>
+  <span> Wide Gaps</span>
+  <span> tight Gaps</span>
+  <span> super Flap</span>
+  <span> bonus Points</span>
 </div>
   </main>
 
