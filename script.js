@@ -19,6 +19,9 @@ const modalTitle = document.getElementById("modalTitle");
 const modalGrid = document.getElementById("modalGrid");
 const closeModalButton = document.getElementById("closeModalButton");
 
+const classicSkinImage = new Image();
+classicSkinImage.src = "assets/skins/classic.png";
+
 const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
 const GROUND_HEIGHT = 90;  
@@ -766,6 +769,22 @@ function drawBird() {
     ctx.stroke();
   }
 
+  if (skin.id === "classic" && classicSkinImage.complete && classicSkinImage.naturalWidth > 0) {
+  ctx.imageSmoothingEnabled = false;
+
+  const drawHeight = 100;
+  const drawWidth =
+    classicSkinImage.naturalWidth / classicSkinImage.naturalHeight * drawHeight;
+
+  ctx.drawImage(
+    classicSkinImage,
+    -drawWidth / 2,
+    -drawHeight / 2,
+    drawWidth,
+    drawHeight
+  );
+} else {
+
   ctx.fillStyle = skin.wing;
   ctx.beginPath();
   ctx.ellipse(-5, 8, 15, 9, -0.25, 0, Math.PI * 2);
@@ -811,6 +830,7 @@ function drawBird() {
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
+  }
 
   ctx.restore();
 }
