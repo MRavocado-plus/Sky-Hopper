@@ -24,7 +24,7 @@ you can play it in any browser and it was built using HTML, CSS and JacaScript
 ## How to play
 you can either download the files and open the html using any browser
 
-or you can download itt using this link [SKY HOPPER](https://mravocado-plus.github.io/Sky-Hopper/)
+or you can play it using this link [SKY HOPPER](https://mravocado-plus.github.io/Sky-Hopper/)
 
 
 ## License 
