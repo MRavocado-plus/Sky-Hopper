@@ -48,10 +48,10 @@ let pipeEffectTime = 0;
 let unstableTime = 0;
 
 const BIOMES = {
-  forest: { name: "Forest", icon: "🌲", rewardSkin: "moss_ranger" },
-  desert: { name: "Desert", icon: "🏜️", rewardSkin: "sand_falcon" }, 
-  ocean: { name: "Ocean", icon: "🌊", rewardSkin: "coral_diver" },  
-  lava: { name: "Lava", icon: "🌋", rewardSkin: "magma_phoenix" }
+  forest: { name: "Forest",  rewardSkin: "moss_ranger" },
+  desert: { name: "Desert",  rewardSkin: "sand_falcon" }, 
+  ocean: { name: "Ocean",  rewardSkin: "coral_diver" },  
+  lava: { name: "Lava", rewardSkin: "magma_phoenix" }
 };    
 
 const SKINS = [
@@ -148,7 +148,7 @@ function updateHUD() {
 
   scoreText.textContent = score;
   goalText.textContent = levelGoal;
-  coinsText.textContent = `💵 ${coins}`;
+  coinsText.textContent = ` ${coins}`;
   levelLabel.textContent = `${biomeInfo.icon} LVL ${currentLevel}`;
   biomeTag.textContent = `${biomeInfo.icon} BIOME: ${biomeInfo.name.toUpperCase()}`;
 }
@@ -254,7 +254,7 @@ function completeLevel() {
   overlayTitle.textContent = clearedLevel === 20 ? "Campaign Complete!" : `Level ${clearedLevel} Clear!`;
   overlayText.innerHTML = `
     Cumulative Score: <strong>${score}</strong><br>
-    Earned <strong>+${earnedCoins} 💵</strong> (+${clearBonus} clear bonus)${unlockMsg}
+    Earned <strong>+${earnedCoins} </strong> (+${clearBonus} clear bonus)${unlockMsg}
   `;
 
   playButton.textContent = clearedLevel === 20 ? "Play Level 20 Again" : `Next Go → Level ${currentLevel}`;
@@ -340,42 +340,42 @@ function activatePowerup(type) {
 
   if (type === "shield") {
     activePowerup.timeLeft = 480;
-    powerupStatus.textContent = "🛡️ SHIELD: ONE HIT PROTECTED";
+    powerupStatus.textContent = " SHIELD: ONE HIT PROTECTED";
   }
 
   if (type === "slow") {
     activePowerup.timeLeft = 360;
-    powerupStatus.textContent = "⏳ SLOW TIME ACTIVE";
+    powerupStatus.textContent = " SLOW TIME ACTIVE";
   }
 
   if (type === "heavy") {
     activePowerup.timeLeft = 300;
-    powerupStatus.textContent = "⚓ HEAVY GRAVITY: FALLING FAST";
+    powerupStatus.textContent = " HEAVY GRAVITY: FALLING FAST";
   }
 
   if (type === "unstable") {
     activePowerup.timeLeft = 360;
     unstableTime = 360;
-    powerupStatus.textContent = "🌀 UNSTABLE: BIRD IS WOBBLING";
+    powerupStatus.textContent = " UNSTABLE: BIRD IS WOBBLING";
   }
 
   if (type === "wideGap") {
     activePowerup.timeLeft = 600;
     gapModifier = 75;
     pipeEffectTime = 600;
-    powerupStatus.textContent = "↔️ WIDE GAPS: MUCH EASIER";
+    powerupStatus.textContent = " WIDE GAPS: MUCH EASIER";
   }
 
   if (type === "tightGap") {
     activePowerup.timeLeft = 600;
     gapModifier = -55;
     pipeEffectTime = 600;
-    powerupStatus.textContent = "↕️ TIGHT GAPS: GOOD LUCK";
+    powerupStatus.textContent = " TIGHT GAPS: GOOD LUCK";
   }
 
   if (type === "superFlap") {
     activePowerup.timeLeft = 300;
-    powerupStatus.textContent = "⚡ SUPER FLAP ACTIVE";
+    powerupStatus.textContent = " SUPER FLAP ACTIVE";
   }
 
   if (type === "star") {
@@ -712,7 +712,7 @@ function drawPowerup(powerup) {
     unstable: { color: "#f97316", symbol: "〰" },
     wideGap: { color: "#22c55e", symbol: "↔" },
     tightGap: { color: "#dc2626", symbol: "↕" },
-    superFlap: { color: "#eab308", symbol: "⚡" },
+    superFlap: { color: "#eab308", symbol: "⚡" }, 
     star: { color: "#facc15", symbol: "★" }
   };
 
@@ -722,28 +722,28 @@ function drawPowerup(powerup) {
   ctx.translate(powerup.x, y);
 
   ctx.globalAlpha = 0.25;
-  ctx.fillStyle = data.color;
+  ctx.fillStyle = data.color; 
   ctx.beginPath();
-  ctx.arc(0, 0, 30, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.arc(0, 0, 30, 0, Math.PI * 2);           
+  ctx.fill(); 
 
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = data.color;
-  ctx.beginPath();
-  ctx.arc(0, 0, powerup.radius, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.globalAlpha = 1;               
+  ctx.fillStyle = data.color;                         
+  ctx.beginPath(); 
+  ctx.arc(0, 0, powerup.radius, 0, Math.PI * 2); 
+  ctx.fill(); 
 
-  ctx.strokeStyle = "white";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = "white"; 
+  ctx.lineWidth = 3;  
   ctx.stroke();
 
   ctx.fillStyle = "white";
-  ctx.font = "bold 19px Arial";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(data.symbol, 0, 1);
+  ctx.font = "bold 19px Arial";  
+  ctx.textAlign = "center";    
+  ctx.textBaseline = "middle";   
+  ctx.fillText(data.symbol, 0, 1); 
 
-  ctx.restore();
+  ctx.restore();  
 }
 
 function drawBird() {
@@ -867,7 +867,7 @@ function openLevelsModal() {
     const biomeIcon = BIOMES[lvl.biome].icon;
 
     btn.className = `level-btn ${isUnlocked ? "" : "locked"} ${lvl.level === currentLevel ? "active" : ""}`;
-    btn.textContent = isUnlocked ? `${biomeIcon} ${lvl.level}` : `🔒 ${lvl.level}`;
+    btn.textContent = isUnlocked ? `${biomeIcon} ${lvl.level}` : ` ${lvl.level}`;
 
     if (isUnlocked) {
       btn.addEventListener("click", () => {
@@ -886,7 +886,7 @@ function openLevelsModal() {
 }
 
 function openShopModal() {
-  modalTitle.textContent = `Skins Shop (💵 ${coins})`;
+  modalTitle.textContent = `Skins Shop ( ${coins})`;
   modalGrid.className = "modal-grid skin-grid";
   modalGrid.innerHTML = "";
 
@@ -899,11 +899,11 @@ function openShopModal() {
 
     let statusText = "";
     if (isEquipped) {
-      statusText = "✅ Equipped";
+      statusText = " equipped";
     } else if (isUnlocked) {
       statusText = "Equip";
     } else if (skin.biomeLock) {
-      statusText = `🔒 ${skin.biomeLock}`;
+      statusText = ` ${skin.biomeLock}`;
     } else {
       statusText = `Buy ${skin.cost} 💵`;
     }
