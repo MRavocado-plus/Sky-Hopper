@@ -20,6 +20,9 @@ you can play it in any browser and it was built using HTML, CSS and JacaScript
 3- 8+ power ups to help you out and also might make you lose
 
 
+4- Press level 30 for 50 times and it will unlock the full game for u ;)
+
+
 
 ## How to play
 you can either download the files and open the html using any browser
@@ -33,6 +36,13 @@ or you can play it using this link [SKY HOPPER](https://mravocado-plus.github.io
 2- CSS
 
 3- JAVASCRIPT
+
+## Problems i faced
+
+First of  all i really faced a lot of problems, i can say the most important one being that the game  at the first felt like it was just a slop and nothin more, actually 
+i was  getting bored  from just  jumping 3  times, after then i made the game feel more simple, the plan was to make 15 skins, i only made  8, making 6 biomes i only made 4,
+and even tho it continues with problems with the code and more like with the power ups specially, it used  to spawn LIKE INSIDE THE PIPES loll that was  a hard one to fix
+and ofc  making the birds skins, you can chech my suffreing with it [here](https://lapse.hackclub.com/timelapse/gFUb2t_iwPRo) 
 
 
 ## License 
