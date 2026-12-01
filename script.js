@@ -19,8 +19,26 @@ const modalTitle = document.getElementById("modalTitle");
 const modalGrid = document.getElementById("modalGrid");
 const closeModalButton = document.getElementById("closeModalButton");
 
-const classicSkinImage = new Image();
-classicSkinImage.src = "assets/skins/classic.png";
+const SKIN_ART = {
+  classic: ["classic", "classic2"],
+  arctic_frost: ["arctic", "arctic2"],
+  coral_diver: ["coral", "coral2"],
+  golden_idol: ["golden", "golden2"],
+  mecha_bot: ["mecha", "mecha2"],
+  sand_falcon: ["sand1", "sand2"],
+  shadow_ninja: ["shadow", "shadow2"],
+  toxic_slime: ["toxic", "toxic2"]
+};
+
+const skinImages = {};
+Object.entries(SKIN_ART).forEach(([skinId, [upName, downName]]) => {
+  skinImages[skinId] = {
+    up: new Image(),
+    down: new Image()
+  };
+  skinImages[skinId].up.src = `assets/skins/${upName}.png`;
+  skinImages[skinId].down.src = `assets/skins/${downName}.png`;
+});
 
 const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
@@ -49,31 +67,26 @@ let activePowerup;
 let gapModifier = 0;
 let pipeEffectTime = 0;
 let unstableTime = 0;
+let wingDownFrames = 0;
+let level30Completions = Number(localStorage.getItem("skyHopperLevel30Completions") || 0);
+let level30Clicks = Number(localStorage.getItem("skyHopperLevel30Clicks") || 0);
 
 const BIOMES = {
-  forest: { name: "Forest",  rewardSkin: "moss_ranger" },
-  desert: { name: "Desert",  rewardSkin: "sand_falcon" }, 
-  ocean: { name: "Ocean",  rewardSkin: "coral_diver" },  
-  lava: { name: "Lava", rewardSkin: "magma_phoenix" }
+  forest: { name: "Forest", rewardSkin: "classic" },
+  desert: { name: "Desert", rewardSkin: "sand_falcon" }, 
+  ocean: { name: "Ocean", rewardSkin: "coral_diver" },  
+  lava: { name: "Lava", rewardSkin: "shadow_ninja" }
 };    
 
 const SKINS = [
   { id: "classic", name: "Classic Hopper", rarity: "starter", cost: 0, body: "#ffd166", wing: "#f28f16", beak: "#ff7b00" },   
-  { id: "cloud_puff", name: "Cloud Puff", rarity: "common", cost: 50, body: "#f8fafc", wing: "#7dd3fc", beak: "#fb923c" },  
-  { id: "berry_chirp", name: "Berry Chirp", rarity: "common", cost: 50, body: "#f472b6", wing: "#db2777", beak: "#fde047" },  
-  { id: "cyber_mint", name: "Cyber Mint", rarity: "rare", cost: 100, body: "#2dd4bf", wing: "#0f766e", beak: "#facc15", visor: "#1e293b" },  
-  { id: "royal_plum", name: "Royal Plum", rarity: "rare", cost: 100, body: "#9333ea", wing: "#facc15", beak: "#fb923c" }, 
   { id: "arctic_frost", name: "Arctic Frost", rarity: "rare", cost: 100, body: "#bae6fd", wing: "#ffffff", beak: "#38bdf8" },
-  { id: "shadow_ninja", name: "Shadow Ninja", rarity: "epic", cost: 175, body: "#334155", wing: "#94a3b8", beak: "#ef4444", band: "#ef4444" },  
+  { id: "shadow_ninja", name: "Shadow Ninja", rarity: "legendary", cost: 175, body: "#334155", wing: "#94a3b8", beak: "#ef4444", band: "#ef4444" },  
   { id: "golden_idol", name: "Golden Idol", rarity: "epic", cost: 175, body: "#facc15", wing: "#fef08a", beak: "#ea580c" },  
   { id: "toxic_slime", name: "Toxic Slime", rarity: "epic", cost: 175, body: "#84cc16", wing: "#a855f7", beak: "#facc15" },  
   { id: "mecha_bot", name: "Mecha Bot", rarity: "epic", cost: 175, body: "#cbd5e1", wing: "#ea580c", beak: "#64748b", visor: "#ef4444" },  
-  { id: "crimson_knight", name: "Crimson Knight", rarity: "epic", cost: 175, body: "#dc2626", wing: "#e2e8f0", beak: "#facc15", band: "#cbd5e1" }, 
-  { id: "cosmic_galaxy", name: "Cosmic Galaxy", rarity: "legendary", cost: 300, body: "#312e81", wing: "#22d3ee", beak: "#f472b6", stars: true },
-  { id: "moss_ranger", name: "Moss Ranger", rarity: "legendary", biomeLock: "Clear Level 5 (Forest)", body: "#22c55e", wing: "#eab308", beak: "#f97316", band: "#15803d" },
   { id: "sand_falcon", name: "Sand Dune Falcon", rarity: "legendary", biomeLock: "Clear Level 10 (Desert)", body: "#eab308", wing: "#b45309", beak: "#78350f", band: "#dc2626" },
   { id: "coral_diver", name: "Coral Diver", rarity: "legendary", biomeLock: "Clear Level 15 (Ocean)", body: "#06b6d4", wing: "#1d4ed8", beak: "#fb923c", visor: "#ffffff" },
-  { id: "magma_phoenix", name: "Magma Phoenix", rarity: "legendary", biomeLock: "Clear Level 20 (Lava)", body: "#1e1b18", wing: "#ef4444", beak: "#facc15", band: "#f97316" }
 ]; 
 
 function getLevelPipes(lvl) {
@@ -89,7 +102,7 @@ function getBiomeKey(lvl) {
   return "lava"; 
 }  
 
-const LEVELS = Array.from({ length: 20 }, (_, i) => {
+const LEVELS = Array.from({ length: 30 }, (_, i) => {
   const level = i + 1; 
   return { 
     level, 
@@ -152,8 +165,8 @@ function updateHUD() {
   scoreText.textContent = score;
   goalText.textContent = levelGoal;
   coinsText.textContent = ` ${coins}`;
-  levelLabel.textContent = `${biomeInfo.icon} LVL ${currentLevel}`;
-  biomeTag.textContent = `${biomeInfo.icon} BIOME: ${biomeInfo.name.toUpperCase()}`;
+  levelLabel.textContent = `Lvl ${currentLevel}`;
+  biomeTag.textContent = `Biome: ${biomeInfo.name}`;
 }
 
 function resetGame() {
@@ -211,7 +224,7 @@ function endGame() {
   overlayTitle.textContent = "Flight Over";
   overlayText.innerHTML = `
     Passed <strong>${runPipes} / ${lvlData.pipesNeeded}</strong> pipes this run.<br>
-    Total Score: <strong>${score}</strong> | Earned <strong>+${earnedCoins} 💵</strong>
+    Total Score: <strong>${score}</strong> | Earned <strong>+${earnedCoins} coins</strong>
   `;
 
   playButton.textContent = `Retry Level ${currentLevel}`;
@@ -232,40 +245,58 @@ function completeLevel() {
   localStorage.setItem("skyHopperTotalScore", score);
 
   let unlockMsg = "";
+
+  if (currentLevel === 30) {
+    level30Completions++;
+    localStorage.setItem("skyHopperLevel30Completions", level30Completions);
+
+    if (level30Completions >= 50) {
+      unlockedLevel = LEVELS.length;
+      unlockedSkins = SKINS.map(skin => skin.id);
+      localStorage.setItem("skyHopperUnlockedLevel", unlockedLevel);
+      localStorage.setItem("skyHopperSkins", JSON.stringify(unlockedSkins));
+      unlockMsg = `<br><strong>All levels and skins unlocked!</strong>`;
+    } else {
+      unlockMsg = `<br>Level 30 completions: <strong>${level30Completions}/50</strong>`;
+    }
+  }
+
   if (isBiomeBoss) {
     const rewardId = BIOMES[lvlData.biome].rewardSkin;
     if (!unlockedSkins.includes(rewardId)) {
       unlockedSkins.push(rewardId);
       localStorage.setItem("skyHopperSkins", JSON.stringify(unlockedSkins));
-      unlockMsg = `<br>🌟 <strong>New Legendary Biome Skin Unlocked!</strong>`;
+      unlockMsg = `<br><strong>New Legendary Biome Skin Unlocked!</strong>`;
     }
   }
 
-  if (currentLevel < 20 && currentLevel >= unlockedLevel) {
+  if (currentLevel < LEVELS.length && currentLevel >= unlockedLevel) {
     unlockedLevel = currentLevel + 1;
     localStorage.setItem("skyHopperUnlockedLevel", unlockedLevel);
   }
 
   const clearedLevel = currentLevel;
-  if (currentLevel < 20) {
+  if (currentLevel < LEVELS.length) {
     currentLevel++;
     localStorage.setItem("skyHopperCurrentLevel", currentLevel);
   }
 
   updateHUD();
 
-  overlayTitle.textContent = clearedLevel === 20 ? "Campaign Complete!" : `Level ${clearedLevel} Clear!`;
+  overlayTitle.textContent = clearedLevel === LEVELS.length ? "Campaign Complete!" : `Level ${clearedLevel} Clear!`;
   overlayText.innerHTML = `
     Cumulative Score: <strong>${score}</strong><br>
     Earned <strong>+${earnedCoins} </strong> (+${clearBonus} clear bonus)${unlockMsg}
   `;
 
-  playButton.textContent = clearedLevel === 20 ? "Play Level 20 Again" : `Next Go → Level ${currentLevel}`;
+  playButton.textContent = clearedLevel === LEVELS.length ? "Play Level 30 Again" : `Next Go → Level ${currentLevel}`;
   overlay.style.display = "grid";
 }
 
 function flap() {    
   if (gameState !== "playing") return;  
+
+  wingDownFrames = 10;
 
   if (superFlapIsActive()) {    
     bird.velocity = -10;      
@@ -386,7 +417,7 @@ function activatePowerup(type) {
     runPipes += 5;
     scoreText.textContent = score;
     activePowerup.timeLeft = 90;
-    powerupStatus.textContent = "⭐ BONUS: +5 SCORE";
+    powerupStatus.textContent = "BONUS: +5 SCORE";
 
     const levelGoal = levelStartScore + LEVELS[currentLevel - 1].pipesNeeded;
     if (score >= levelGoal) {
@@ -437,6 +468,10 @@ function updatePowerup() {
 
 function update() {
   if (gameState !== "playing") return;
+
+  if (wingDownFrames > 0) {
+    wingDownFrames--;
+  }
 
   const timeScale = slowMotionIsActive() ? 0.45 : 1;
   const currentSpeed = gameSpeed * timeScale;
@@ -715,7 +750,7 @@ function drawPowerup(powerup) {
     unstable: { color: "#f97316", symbol: "〰" },
     wideGap: { color: "#22c55e", symbol: "↔" },
     tightGap: { color: "#dc2626", symbol: "↕" },
-    superFlap: { color: "#eab308", symbol: "⚡" }, 
+    superFlap: { color: "#eab308", symbol: "!" }, 
     star: { color: "#facc15", symbol: "★" }
   };
 
@@ -769,21 +804,15 @@ function drawBird() {
     ctx.stroke();
   }
 
-  if (skin.id === "classic" && classicSkinImage.complete && classicSkinImage.naturalWidth > 0) {
-  ctx.imageSmoothingEnabled = false;
+  const art = skinImages[skin.id];
+  const image = art && wingDownFrames > 0 ? art.down : art?.up;
 
-  const drawHeight = 100;
-  const drawWidth =
-    classicSkinImage.naturalWidth / classicSkinImage.naturalHeight * drawHeight;
-
-  ctx.drawImage(
-    classicSkinImage,
-    -drawWidth / 2,
-    -drawHeight / 2,
-    drawWidth,
-    drawHeight
-  );
-} else {
+  if (image && image.complete && image.naturalWidth > 0) {
+    ctx.imageSmoothingEnabled = false;
+    const drawHeight = 60;
+    const drawWidth = image.naturalWidth / image.naturalHeight * drawHeight;
+    ctx.drawImage(image, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+  } else {
 
   ctx.fillStyle = skin.wing;
   ctx.beginPath();
@@ -877,17 +906,15 @@ function gameLoop() {
 }
 
 function openLevelsModal() {
-  modalTitle.textContent = "Select Level (1–20)";
+  modalTitle.textContent = "Select Level (1–30)";
   modalGrid.className = "modal-grid";
   modalGrid.innerHTML = "";
 
   LEVELS.forEach(lvl => {
     const btn = document.createElement("button");
     const isUnlocked = lvl.level <= unlockedLevel;
-    const biomeIcon = BIOMES[lvl.biome].icon;
-
     btn.className = `level-btn ${isUnlocked ? "" : "locked"} ${lvl.level === currentLevel ? "active" : ""}`;
-    btn.textContent = isUnlocked ? `${biomeIcon} ${lvl.level}` : ` ${lvl.level}`;
+    btn.textContent = `${lvl.level}`;
 
     if (isUnlocked) {
       btn.addEventListener("click", () => {
@@ -896,6 +923,23 @@ function openLevelsModal() {
         resetGame();
         playButton.textContent = `Start Level ${currentLevel}`;
         modalOverlay.style.display = "none";
+      });
+    } else if (lvl.level === 30) {
+      btn.addEventListener("click", () => {
+        level30Clicks++;
+        localStorage.setItem("skyHopperLevel30Clicks", level30Clicks);
+
+        if (level30Clicks >= 50) {
+          unlockedLevel = LEVELS.length;
+          unlockedSkins = SKINS.map(skin => skin.id);
+          localStorage.setItem("skyHopperUnlockedLevel", unlockedLevel);
+          localStorage.setItem("skyHopperSkins", JSON.stringify(unlockedSkins));
+          modalTitle.textContent = "All levels and skins unlocked!";
+          openLevelsModal();
+        } else {
+          modalTitle.textContent = `Level 30 locked — ${level30Clicks}/50 clicks`;
+          btn.textContent = `30 (${level30Clicks}/50)`;
+        }
       });
     }
 
@@ -925,7 +969,7 @@ function openShopModal() {
     } else if (skin.biomeLock) {
       statusText = ` ${skin.biomeLock}`;
     } else {
-      statusText = `Buy ${skin.cost} 💵`;
+      statusText = `Buy ${skin.cost} coins`;
     }
 
     card.innerHTML = `
@@ -987,7 +1031,7 @@ canvas.addEventListener("pointerdown", handleInput);
 window.addEventListener("keydown", handleInput);
 soundButton.addEventListener("click", () => {
 soundEnabled = !soundEnabled;
-soundButton.textContent = soundEnabled ? "🔊" : "🔇";
+soundButton.textContent = soundEnabled ? "Sound" : "Muted";
 if (soundEnabled) {
 setupAudio();
 playSound("powerup");
