@@ -2,8 +2,6 @@
 ## Game description
 the game is like flappy bird with  more levels and biomes and bird skins and so much more
 
-# THE PROJECT IS STILL UNDER DEVELOPMENT  
-
 you can play it in any browser and it was built using HTML, CSS and JacaScript
 
 ## Screenshots 
@@ -16,7 +14,7 @@ you can play it in any browser and it was built using HTML, CSS and JacaScript
 1- 30 levels and 4 biomes to explore
 
 
-2- 15+ skins 
+2- 7+ skins 
 
 
 3- 8+ power ups to help you out and also might make you lose
