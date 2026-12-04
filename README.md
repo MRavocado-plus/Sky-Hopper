@@ -23,7 +23,7 @@ you can play it in any browser and it was built using HTML, CSS and JacaScript
 3- 8+ power ups to help you out and also might make you lose
 
 
-4- Press level 30 for 50 times and it will unlock the full game for u ;)
+4- **!!!!!!** Press level 30 for 50 times and it will unlock the full game for u ;)
 
 
 
@@ -48,6 +48,7 @@ and even tho it continues with problems with the code and more like with the pow
 and ofc  making the birds skins, you can chech my suffreing with it [here](https://lapse.hackclub.com/timelapse/gFUb2t_iwPRo) 
 
 
-## License 
-This project is licensed under the YN License 
+## AI used declaration
+
+Ai was used to  fix errors like pipes spawning and the soft edges which i did not like. changing fonts and to get t he idea of how to add levels to a flappy bird game which was pretty confusing
 
