@@ -48,7 +48,7 @@ Object.entries(SKIN_ART).forEach(([skinId, [upName, downName]]) => {
 
 const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
-const GROUND_HEIGHT = 90;  
+const GROUND_HEIGHT = 0;  
 
 let gameState = "ready";
 let score = Number(localStorage.getItem("skyHopperTotalScore") || 0);
