@@ -701,7 +701,7 @@ function drawPipe(pipe) {
     pipe.x,
     pipe.top + pipe.gap,
     pipe.width,
-    HEIGHT - GROUND_HEIGHT - pipe.top - pipe.gap,
+    HEIGHT - pipe.top - pipe.gap,
     false
   );
 }
