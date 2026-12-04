@@ -6,10 +6,10 @@ you can play it in any browser and it was built using HTML, CSS and JacaScript
 
 ## Screenshots 
 
-<img width="100" height="200" alt="levels" src="https://github.com/user-attachments/assets/99cd2362-4465-4fa2-8731-58e37289309d" />
+<img width="200" height="175" alt="levels" src="https://github.com/user-attachments/assets/99cd2362-4465-4fa2-8731-58e37289309d" />
 
 
-<img width="100" height="150" alt="trail" src="https://github.com/user-attachments/assets/fc9b6670-043c-42d3-8f0a-78cd8f0fb6d8" />
+<img width="200" height="175" alt="trail" src="https://github.com/user-attachments/assets/fc9b6670-043c-42d3-8f0a-78cd8f0fb6d8" />
 
 
 ## Features 
