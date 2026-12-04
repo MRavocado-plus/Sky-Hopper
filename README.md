@@ -5,9 +5,12 @@ the game is like flappy bird with  more levels and biomes and bird skins and so 
 you can play it in any browser and it was built using HTML, CSS and JacaScript
 
 ## Screenshots 
-<img width="654" height="566" alt="image" src="https://github.com/user-attachments/assets/6c84694f-2691-4ac9-8ac8-d690b28c671e" />
 
-<img width="574" height="583" alt="image" src="https://github.com/user-attachments/assets/d6ed10fd-7adf-465c-9797-3b3257aa455f" />
+<img width="100" height="200" alt="levels" src="https://github.com/user-attachments/assets/99cd2362-4465-4fa2-8731-58e37289309d" />
+
+
+<img width="100" height="150" alt="trail" src="https://github.com/user-attachments/assets/fc9b6670-043c-42d3-8f0a-78cd8f0fb6d8" />
+
 
 ## Features 
 
