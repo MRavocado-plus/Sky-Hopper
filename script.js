@@ -18,7 +18,14 @@ const modalOverlay = document.getElementById("modalOverlay");
 const modalTitle = document.getElementById("modalTitle");
 const modalGrid = document.getElementById("modalGrid");
 const closeModalButton = document.getElementById("closeModalButton");
-const biomeImages = { forest: new Image(), lava: new Image(), desert: new Image(), ocean: new Image() };
+
+// Custom biome images from the local assets folder.
+const biomeImages = {
+  forest: new Image(),
+  lava: new Image(),
+  desert: new Image(),
+  ocean: new Image()
+};
 
 biomeImages.forest.src = "assets/biomes/forest.png";
 biomeImages.lava.src = "assets/biomes/lava.png";
@@ -48,7 +55,7 @@ Object.entries(SKIN_ART).forEach(([skinId, [upName, downName]]) => {
 
 const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
-const GROUND_HEIGHT = 0;  
+const GROUND_HEIGHT = 90;  
 
 let gameState = "ready";
 let score = Number(localStorage.getItem("skyHopperTotalScore") || 0);
@@ -624,11 +631,11 @@ function checkCollisions() {
     }
   }
 }
-
 function drawBackground() {
   const biome = LEVELS[currentLevel - 1].biome;
   const biomeImage = biomeImages[biome];
 
+  // All four biomes use custom local image files.
   if (
     biomeImage &&
     biomeImage.complete &&
@@ -638,6 +645,7 @@ function drawBackground() {
     return;
   }
 
+  // Use a fallback gradient while an image is loading.
   const gradient = ctx.createLinearGradient(0, 0, 0, HEIGHT);
 
   if (biome === "desert") {
@@ -662,15 +670,8 @@ function drawBackground() {
       biome === "desert"
         ? "rgba(255, 255, 255, 0.85)"
         : "rgba(255, 244, 166, 0.7)";
-
     ctx.beginPath();
-    ctx.arc(
-      405,
-      90,
-      biome === "desert" ? 55 : 45,
-      0,
-      Math.PI * 2
-    );
+    ctx.arc(405, 90, biome === "desert" ? 55 : 45, 0, Math.PI * 2);
     ctx.fill();
 
     drawCloud(65, 110, 1);
@@ -864,6 +865,31 @@ function drawBird() {
   ctx.restore();
 }
 
+function drawGround() {
+  const biome = LEVELS[currentLevel - 1].biome;
+  const palettes = {
+    forest: { top: "#8bd646", dirt: "#d7a34d", speck: "#b87932" },
+    desert: { top: "#fde047", dirt: "#eab308", speck: "#ca8a04" },
+    ocean: { top: "#38bdf8", dirt: "#fef08a", speck: "#eab308" },
+    lava: { top: "#f97316", dirt: "#292524", speck: "#dc2626" }
+  };
+
+  const colors = palettes[biome];
+
+  ctx.fillStyle = colors.top;
+  ctx.fillRect(0, HEIGHT - GROUND_HEIGHT, WIDTH, 12);
+
+  ctx.fillStyle = colors.dirt;
+  ctx.fillRect(0, HEIGHT - GROUND_HEIGHT + 12, WIDTH, GROUND_HEIGHT - 12);
+
+  ctx.fillStyle = colors.speck;
+
+  for (let x = -groundOffset; x < WIDTH + 48; x += 48) {
+    ctx.fillRect(x, HEIGHT - GROUND_HEIGHT + 20, 24, 5);
+    ctx.fillRect(x + 30, HEIGHT - GROUND_HEIGHT + 46, 14, 5);
+    ctx.fillRect(x + 8, HEIGHT - GROUND_HEIGHT + 70, 26, 5);
+  }
+}
 
 function draw() {
   drawBackground();
@@ -994,7 +1020,29 @@ function handleInput(event) {
     startGame();
   }
 }
+function preloadAssets() {
+  const images = [
+    ...Object.values(biomeImages),
+    ...Object.values(skinImages).flatMap(skin => [
+      skin.up,
+      skin.down
+    ])
+  ];
 
+  return Promise.all(
+    images.map(image => {
+      return new Promise(resolve => {
+        if (image.complete && image.naturalWidth > 0) {
+          resolve();
+          return;
+        }
+
+        image.addEventListener("load", resolve, { once: true });
+        image.addEventListener("error", resolve, { once: true });
+      });
+    })
+  ); 
+}
 playButton.addEventListener("click", startGame);
 levelsButton.addEventListener("click", openLevelsModal);
 shopButton.addEventListener("click", openShopModal);
@@ -1014,4 +1062,6 @@ playSound("powerup");
 resetGame();
 playButton.textContent = `Start Level ${currentLevel}`;
 
-gameLoop();           
+preloadAssets().then(() => {
+  gameLoop();
+});          
