@@ -11,7 +11,7 @@ you can play it in any browser and it was built using HTML, CSS and JacaScript
 
 ## Features 
 
-1- 30 levels and 4 biomes to explore
+1- 30 levels and 4 biomes to explore **lapse** [lava and forest biomes](https://lapse.hackclub.com/timelapse/spMIH_njsc1M)
 
 
 2- 7+ skins **lapse** [skins](https://lapse.hackclub.com/timelapse/gFUb2t_iwPRo)
