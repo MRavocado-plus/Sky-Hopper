@@ -101,3 +101,10 @@ canvas { display: block; width: 100%; height: auto;
 .rarity-rare { background: #dbeafe; color: #1e40af; }
 .rarity-epic { background: #f3e8ff; color: #6b21a8; }
 .rarity-legendary { background: #fef08a; color: #854d0e; }
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+} button, .game-card, .panel, .hud-box, .powerup-status, .secondary-btn,  .level-btn, .skin-card, .powerup-help span {
+  box-shadow: none !important;
+} .game-card { overflow: hidden; }
