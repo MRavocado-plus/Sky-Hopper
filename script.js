@@ -864,31 +864,6 @@ function drawBird() {
   ctx.restore();
 }
 
-function drawGround() {
-  const biome = LEVELS[currentLevel - 1].biome;
-  const palettes = {
-    forest: { top: "#8bd646", dirt: "#d7a34d", speck: "#b87932" },
-    desert: { top: "#fde047", dirt: "#eab308", speck: "#ca8a04" },
-    ocean: { top: "#38bdf8", dirt: "#fef08a", speck: "#eab308" },
-    lava: { top: "#f97316", dirt: "#292524", speck: "#dc2626" }
-  };
-
-  const colors = palettes[biome];
-
-  ctx.fillStyle = colors.top;
-  ctx.fillRect(0, HEIGHT - GROUND_HEIGHT, WIDTH, 12);
-
-  ctx.fillStyle = colors.dirt;
-  ctx.fillRect(0, HEIGHT - GROUND_HEIGHT + 12, WIDTH, GROUND_HEIGHT - 12);
-
-  ctx.fillStyle = colors.speck;
-
-  for (let x = -groundOffset; x < WIDTH + 48; x += 48) {
-    ctx.fillRect(x, HEIGHT - GROUND_HEIGHT + 20, 24, 5);
-    ctx.fillRect(x + 30, HEIGHT - GROUND_HEIGHT + 46, 14, 5);
-    ctx.fillRect(x + 8, HEIGHT - GROUND_HEIGHT + 70, 26, 5);
-  }
-}
 
 function draw() {
   drawBackground();
@@ -896,7 +871,6 @@ function draw() {
   pipes.forEach(drawPipe);
   powerups.forEach(drawPowerup);
   drawBird();
-  drawGround();
 }
 
 function gameLoop() {
