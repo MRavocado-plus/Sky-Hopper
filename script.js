@@ -18,6 +18,12 @@ const modalOverlay = document.getElementById("modalOverlay");
 const modalTitle = document.getElementById("modalTitle");
 const modalGrid = document.getElementById("modalGrid");
 const closeModalButton = document.getElementById("closeModalButton");
+const biomeImages = { forest: new Image(), lava: new Image(), desert: new Image(), ocean: new Image() };
+
+biomeImages.forest.src = "assets/biomes/forest.png";
+biomeImages.lava.src = "assets/biomes/lava.png";
+biomeImages.desert.src = "assets/biomes/desert.jpg";
+biomeImages.ocean.src = "assets/biomes/ocean.jpg";
 
 const SKIN_ART = {
   classic: ["classic", "classic2"],
@@ -618,15 +624,23 @@ function checkCollisions() {
     }
   }
 }
+
 function drawBackground() {
   const biome = LEVELS[currentLevel - 1].biome;
+  const biomeImage = biomeImages[biome];
+
+  if (
+    biomeImage &&
+    biomeImage.complete &&
+    biomeImage.naturalWidth > 0
+  ) {
+    ctx.drawImage(biomeImage, 0, 0, WIDTH, HEIGHT);
+    return;
+  }
+
   const gradient = ctx.createLinearGradient(0, 0, 0, HEIGHT);
 
-  if (biome === "forest") {
-    gradient.addColorStop(0, "#74d9ff");
-    gradient.addColorStop(0.65, "#b9f0ff");
-    gradient.addColorStop(1, "#fef0b5");
-  } else if (biome === "desert") {
+  if (biome === "desert") {
     gradient.addColorStop(0, "#f97316");
     gradient.addColorStop(0.55, "#fbbf24");
     gradient.addColorStop(1, "#fef3c7");
@@ -635,46 +649,32 @@ function drawBackground() {
     gradient.addColorStop(0.6, "#0ea5e9");
     gradient.addColorStop(1, "#bae6fd");
   } else {
-    gradient.addColorStop(0, "#1c1917");
-    gradient.addColorStop(0.55, "#7f1d1d");
-    gradient.addColorStop(1, "#ea580c");
+    gradient.addColorStop(0, "#74d9ff");
+    gradient.addColorStop(0.65, "#b9f0ff");
+    gradient.addColorStop(1, "#fef0b5");
   }
 
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
   if (biome === "forest" || biome === "desert") {
-    ctx.fillStyle = biome === "desert" ? "rgba(255, 255, 255, 0.85)" : "rgba(255, 244, 166, 0.7)";
+    ctx.fillStyle =
+      biome === "desert"
+        ? "rgba(255, 255, 255, 0.85)"
+        : "rgba(255, 244, 166, 0.7)";
+
     ctx.beginPath();
-    ctx.arc(405, 90, biome === "desert" ? 55 : 45, 0, Math.PI * 2);
+    ctx.arc(
+      405,
+      90,
+      biome === "desert" ? 55 : 45,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
 
     drawCloud(65, 110, 1);
     drawCloud(315, 190, 0.7);
-  } else if (biome === "ocean") {
-    ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
-    [,
- ,
- ,
- ,
-      [110, 420, 9]
-    ].forEach(([bx, by, br]) => {
-      ctx.beginPath();
-      ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  } else {
-    ctx.fillStyle = "rgba(251, 146, 60, 0.55)";
-    [,
- ,
- ,
- ,
-      [430, 440]
-    ].forEach(([ex, ey]) => {
-      ctx.beginPath();
-      ctx.arc(ex, ey, 4, 0, Math.PI * 2);
-      ctx.fill();
-    });
   }
 }
 
